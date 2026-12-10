@@ -498,6 +498,7 @@ class TestParseStream:
                     "promptTokenCount": 10,
                     "candidatesTokenCount": 5,
                     "thoughtsTokenCount": 20,
+                    "cachedContentTokenCount": 7,
                     "totalTokenCount": 35,
                 },
             },
@@ -517,6 +518,7 @@ class TestParseStream:
         assert results[1].delta.text == "Answer"
         out: GenerationOutput = results[2]
         assert out.usage.thinking_tokens == 20
+        assert out.usage.cache.read_tokens == 7
 
     @pytest.mark.asyncio
     async def test_function_call_stream(self) -> None:
