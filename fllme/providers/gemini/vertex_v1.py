@@ -37,6 +37,7 @@ from ...models.message import (
 )
 from ...models.model import LLMModel, ModelCapabilities, ThinkingStyle
 from ...models.output import (
+    CacheUsage,
     Citation,
     CitationType,
     FinishReason,
@@ -259,6 +260,9 @@ class GeminiVertexV1:
             input_tokens=usage_meta.get("promptTokenCount", 0),
             output_tokens=usage_meta.get("candidatesTokenCount", 0),
             thinking_tokens=usage_meta.get("thoughtsTokenCount", 0),
+            cache=CacheUsage(
+                read_tokens=usage_meta.get("cachedContentTokenCount", 0),
+            ),
             total_tokens=usage_meta.get("totalTokenCount", 0),
         )
 
